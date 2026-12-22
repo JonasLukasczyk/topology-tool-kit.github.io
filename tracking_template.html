@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="The Topology ToolKit">
+    <meta name="author" content="The Topology ToolKit">
+    <meta name="keywords" content="TTK, Topology ToolKit, Topological Data 
+Analysis, Visualization, Reeb graph, Reeb Space, Morse-Smale complex, contour 
+tree, persistence diagram, persistence curve, continuous scatterplot, fiber 
+surface, contour forests, jacobi set, mandatory critical points, topological 
+simplification, VTK, ParaView, Python" />
+
+    <title>TTK - Tracking Approaches</title>
+
+    <!-- Bootstrap Core CSS -->
+    <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Theme CSS -->
+    <link href="css/clean-blog.min.css" rel="stylesheet">
+
+    <!-- Custom Fonts -->
+    <link href="vendor/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
+    <link href='https://fonts.googleapis.com/css?family=Lora:400,700,400italic,700italic' rel='stylesheet' type='text/css'>
+    <link href='https://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800' rel='stylesheet' type='text/css'>
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="manifest" href="site.webmanifest">
+    <meta name="msapplication-TileColor" content="#da532c">
+    <meta name="theme-color" content="#ffffff">
+
+    <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
+    <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
+    <!--[if lt IE 9]>
+        <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+        <script src="https://oss.maxcdn.com/libs/respond.js/1.4.2/respond.min.js"></script>
+    <![endif]-->
+
+<!-- Google Analytics -->
+<script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  
+m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  
+})(window,document,'script','https://www.google-analytics.com/analytics.js','ga'
+);
+
+  ga('create', 'UA-88087813-1', 'auto');
+  ga('send', 'pageview');
+
+</script>
+<script type="text/javascript">
+
+  var _gaq = _gaq || [];
+  var pluginUrl =
+  '//www.google-analytics.com/plugins/ga/inpage_linkid.js';
+  _gaq.push(['_require', 'inpage_linkid', pluginUrl]);
+  _gaq.push(['_setAccount', 'UA-88087813-1']);
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type =
+      'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl'
+      : 'http://www') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0];
+    s.parentNode.insertBefore(ga, s);
+  })();
+</script>
+<!-- End Google Analytics -->
+
+
+    <style>
+
+/* =========================================
+   Tracking page introduction and legend
+   ========================================= */
+
+.tracking-intro {
+    margin-bottom: 1.8em;
+}
+
+.tracking-legend {
+    margin: 0 0 1.8em;
+    font-size: 0.9em;
+    color: #777;
+}
+
+.tracking-legend .implemented-key {
+    color: #238636;
+    font-weight: 700;
+}
+
+.tracking-legend .missing-key {
+    color: #999;
+    font-weight: 700;
+}
+
+
+/* =========================================
+   Tracking list
+   ========================================= */
+
+.tracking-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 2em;
+}
+
+
+/* =========================================
+   Tracking cards
+   ========================================= */
+
+.tracking-item {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr) 3.4rem;
+    align-items: stretch;
+
+    padding: 0;
+    margin: 0 0 0.9em;
+
+    border-radius: 12px;
+    overflow: hidden;
+
+    background-color:#161616;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+
+
+/* =========================================
+   Left column: Implementation status
+   ========================================= */
+
+.tracking-status {
+    grid-column: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: auto;
+    margin: 0;
+
+    border-right: 2px solid #202020;
+
+    text-align: center;
+    font-family: Arial, sans-serif;
+    font-size: 1.55rem;
+    line-height: 1;
+}
+
+.tracking-item.implemented .tracking-status {
+    color: #238636;
+    font-weight: 700;
+}
+
+.tracking-item.missing .tracking-status {
+    color: #999999;
+    font-weight: 400;
+}
+
+
+/* =========================================
+   Center column: Paper information
+   ========================================= */
+
+.tracking-paper {
+    grid-column: 2;
+
+    min-width: 0;
+    padding: 0.9rem 1.1rem;
+}
+
+.tracking-title {
+    line-height: 1.45;
+}
+
+.tracking-authors {
+    margin-top: 0.12em;
+
+    font-size: 0.95em;
+    color: #555;
+    line-height: 1.45;
+}
+
+.tracking-publication {
+    margin-top: 0.12em;
+
+    font-size: 0.9em;
+    color: #777;
+    line-height: 1.45;
+}
+
+
+/* =========================================
+   Right column: Framework stages
+   ========================================= */
+
+.tracking-stages {
+    grid-column: 3;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: space-evenly;
+
+    gap: 0.3rem;
+    padding: 0.75rem 0.45rem;
+
+    border-left: 2px solid #202020;
+}
+
+
+/* Individual stage icon */
+
+.tracking-stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 1.75rem;
+    height: 1.75rem;
+    flex: 0 0 1.75rem;
+
+    color: #858d96;
+
+    transition: color 0.15s ease;
+}
+
+
+/* Active stage */
+
+.tracking-stage.is-active {
+    color: #ffffff;
+}
+
+
+/* Inactive stage */
+
+.tracking-stage.is-inactive {
+    color: #555;
+}
+
+
+.tracking-stage svg {
+    display: block;
+    width: 20px;
+    height: 20px;
+    fill: currentColor;
+    stroke: none;
+}
+
+.tracking-stage svg path {
+    fill: currentColor;
+    stroke: none;
+}
+
+
+/* =========================================
+   Responsive layout
+   ========================================= */
+
+@media (max-width: 600px) {
+
+    .tracking-item {
+        grid-template-columns: 3.5rem minmax(0, 1fr) 3rem;
+    }
+
+    /* Implementation status */
+
+    .tracking-status {
+        font-size: 1.35rem;
+    }
+
+    /* Paper information */
+
+    .tracking-paper {
+        padding: 0.8rem 0.85rem;
+    }
+
+    /* Framework stages */
+
+    .tracking-stages {
+        padding: 0.6rem 0.35rem;
+        gap: 0.2rem;
+    }
+
+    .tracking-stage {
+        width: 1.55rem;
+        height: 1.55rem;
+        flex-basis: 1.55rem;
+    }
+
+    .tracking-stage svg {
+        width: 18px;
+        height: 18px;
+    }
+}
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-default navbar-custom navbar-fixed-top">
+        <div class="container-fluid">
+            <!-- Brand and toggle get grouped for better mobile display -->
+            <div class="navbar-header page-scroll">
+                <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#bs-example-navbar-collapse-1">
+                    <span class="sr-only">Toggle navigation</span>
+                    Menu <i class="fa fa-bars"></i>
+                </button>
+                <a class="navbar-brand" href="index.html">
+                TTK Home</a>
+            </div>
+
+            <!-- Collect the nav links, forms, and other content for toggling -->
+            <div class="collapse navbar-collapse" id="bs-example-navbar-collapse-1">
+                <ul class="nav navbar-nav navbar-right">
+                    <li>
+                        <a href="examples/index.html" target="new">Examples</a>
+                    </li>
+                    <li>
+                        <a href="tutorials.html">Videos</a>
+                    </li>
+                    <li>
+                        <a href="downloads.html">Downloads</a>
+                    </li>
+                    <li>
+                        <a href="installation.html">Installation</a>
+                    </li>
+                    <li>
+                        <a href="documentation.html">Documentation</a>
+                    </li>
+                    <li>
+                        <a href="events.html">Events</a>
+                    </li>
+                    <li>
+                        <a href="contribute.html">Contribute</a>
+                    </li>
+                    <li>
+                        <a href="contact.html">Contact</a>
+                    </li>
+                </ul>
+            </div>
+            <!-- /.navbar-collapse -->
+        </div>
+        <!-- /.container -->
+    </nav>
+
+    <!-- Page Header -->
+    <!-- Set your background image for this header on the line below. -->
+    <header class="intro-header" 
+      style="background-image: url('img/interactionSite.png');">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+                    <div class="page-heading">
+                        <h1>Topology ToolKit</h1>
+                        <hr class="small">
+                        <span class="subheading">Feature Tracking</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+                <p class="tracking-intro">
+                TTK now features the modular feature tracking framework described in <b><a href='https://ieeexplore.ieee.org/document/11755471' target='_blank'>"A Taxonomy for Feature Tracking in Time-Varying Piecewise-Linear Scalar Fields"</b></a>.
+                The framework provides a unified taxonomy and a pipeline-based architecture for implementing feature tracking approaches for time-varying, piecewise-linear scalar fields.
+                Rather than treating tracking methods as monolithic algorithms, it decomposes them into individual processing stages, including feature characterization, similarity computation, correspondence assignment, and visualization.
+                These stages are realized as reusable, interchangeable modules that can be combined to reproduce existing approaches, develop new tracking strategies, and facilitate systematic comparisons and validation.
+                </p>
+
+                <p>The following list provides an overview of tracking approaches surveyed in the literature and serves as a starting point for their integration into the framework. Each approach can be decomposed into its constituent processing stages and expressed through the framework's modular components. The status indicator shows whether the corresponding approach has already been implemented in the framework.</p>
+
+                <p>We intend this list as a living resource and an open invitation to the community. We encourage researchers and practitioners to contribute additional tracking approaches, help identify their constituent modules, and implement missing components within the framework. Together, these contributions will expand the collection of available methods, foster their reuse and combination, and enable systematic comparisons of different tracking strategies.
+                </p>
+                <p class="tracking-legend" style='text-align:center'>
+                  <span class="implemented-key">&#10003;</span> Implemented
+                  &nbsp;&nbsp; <span class="missing-key">&#9675;</span> Not implemented
+                </p>
+                <ul class="tracking-list">
+{{TRACKING_LIST}}
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <hr>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+                    <p class="copyright text-muted">
+                    Contact: <a href="mailto:topology.tool.kit@gmail.com">
+                    topology.tool.kit@gmail.com</a><br>
+                    Updated on Sep. 23, 2022.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- jQuery -->
+    <script src="vendor/jquery/jquery.min.js"></script>
+
+    <!-- Bootstrap Core JavaScript -->
+    <script src="vendor/bootstrap/js/bootstrap.min.js"></script>
+
+    <!-- Contact Form JavaScript -->
+    <script src="js/jqBootstrapValidation.js"></script>
+    <script src="js/contact_me.js"></script>
+
+    <!-- Theme JavaScript -->
+    <script src="js/clean-blog.min.js"></script>
+
+</body>
+
+</html>
